@@ -1,7 +1,7 @@
 # AMF AI Studio – Review & refine prototype
 
-Single-page HTML prototype of the Review & refine screen. Select lesson text to bring up the contextual "Refine with AI" button; clicking it opens the Refine selection panel in that section.
+Password-protected HTML prototype of the Review & refine screen.
 
-Open `index.html` in a browser. No build step.
+`index.html` is a sign-in page; the prototype itself is stored encrypted inside it (AES-256-GCM, key derived from the password) and only opens with the correct password. The password is not stored in this repository.
 
 Known gaps: eSmart and eSafety Provider logos are text placeholders, and Museo Sans Rounded only renders if installed locally (falls back to Nunito).
