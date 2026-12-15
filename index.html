@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMF AI Studio – Review & refine prototype</title>
+<meta name="claude:search" content="Interactive prototype of the AMF eSmart AI Studio Review and refine screen. The lesson plan text is editable; click and drag to select text and a Refine with AI button animates in beside the selection with a grape to mango gradient border. Clicking it opens the Refine selection panel inside that lesson section. Desktop UI prototype, text selection toolbar, contextual floating action button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--grape:#862b90;--grape-50:#f3eaf4;--grape-100:#e7d5e9;--grape-300:#b680bc;--mango:#ffc52e;--mango-50:#fff9ea;--mango-700:#99761c;--dark:#475467;--light:#667085;--line:#eaecf0;--grey:#d4d4d4;--bg:#f9fafb;--ink:#101828;--w-body:400;--w-med:600;--w-bold:700;
+--sh-sm:0 1px 3px #1018281a,0 1px 2px #1018280f;--sh-xs:0 1px 2px #1018280d}
+html.museo{--w-body:300;--w-med:500}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Museo Sans Rounded","museo-sans-rounded",Nunito,system-ui,sans-serif;font-weight:var(--w-body);font-size:16px;line-height:24px;color:var(--dark);background:linear-gradient(#fff 0,var(--bg) 140px,var(--bg) 620px,var(--mango) 1680px) no-repeat,var(--mango);background-size:100% 1700px,auto;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block;flex:none}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1440px,calc(100% - 48px));margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;border-top:12px solid var(--mango);border-bottom:1px solid var(--line);box-shadow:0 2px 6px #1018280f;height:108px;position:relative;z-index:2}
+.top .wrap{display:flex;align-items:flex-start;height:96px}
+.brand{background:var(--grape);color:#fff;width:151px;height:91px;border-radius:0 0 16px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.brand b{font-size:34px;line-height:34px;font-weight:800;letter-spacing:-.5px}
+.brand span{font-size:8.5px;line-height:11px;font-weight:700;opacity:.92;text-align:center}
+.esafety{margin:30px 0 0 26px;display:flex;align-items:center;gap:6px;color:#3b4a57;font-size:15px;line-height:16px;font-weight:700;flex:none}
+.esafety i{font-style:normal;font-weight:400;color:#12a5b5}
+.steps{margin:30px 0 0 auto;width:min(977px,62%);display:flex;align-items:center;color:var(--grape);font-weight:var(--w-med);white-space:nowrap;line-height:20px}
+.step{display:flex;align-items:center;gap:12px;padding-right:8px}
+.step .dot{width:32px;height:32px;border-radius:50%;background:var(--grape-50);border:2px solid var(--grape);display:grid;place-items:center}
+.step.now{font-weight:700}
+.step.now .dot{background:var(--grape);border:0;box-shadow:0 0 0 5.33px #f4ebff}
+.step.next{color:#495054}
+.step.next .dot{background:#ebebeb;border:0}
+.step .dot::after{content:"";width:10.67px;height:10.67px;border-radius:50%;background:#fff;display:none}
+.step.now .dot::after,.step.next .dot::after{display:block}
+.bar{flex:1;height:2px;background:var(--grape);min-width:16px}
+.bar.off{background:var(--line)}
+@media (max-width:1180px){.step span{display:none}.step.now span{display:inline}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand" aria-label="eSmart, Alannah &amp; Madeline Foundation"><b>eSmart</b><span>Alannah &amp; Madeline<br>foundation</span></div>
+    <div class="esafety"><svg width="22" height="22" viewBox="0 0 24 24" class="ico" style="color:#12a5b5"><path d="M20 6 9 17l-5-5"/></svg><div>eSafety<i>Provider</i></div></div>
+    <nav class="steps" aria-label="Progress">
+      <div class="step"><div class="dot"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><span>1. Select a lesson</span></div>
+      <div class="bar"></div>
+      <div class="step"><div class="dot"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div><span>2. Set learning criteria</span></div>
+      <div class="bar"></div>
+      <div class="step now" aria-current="step"><div class="dot"></div><span>3. Review &amp; refine</span></div>
+      <div class="bar off"></div>
+      <div class="step next" style="padding-right:0"><div class="dot"></div><span>4. Export</span></div>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:16px 0 96px}
+.util{display:flex;justify-content:space-between;align-items:center;height:32px;margin-bottom:16px;padding-left:24px;color:#98a2b3}
+.iconbtn{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh-xs);padding:0}
+.cols{display:flex;gap:8px;align-items:flex-start;position:relative}
+.studio{flex:none;width:464px;height:min(863px,calc(100vh - 48px));min-height:420px;position:sticky;top:24px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-sm);display:flex;flex-direction:column;overflow:hidden}
+.studio-head{padding:16px 24px 8px;border-bottom:1px solid var(--line)}
+.studio-head div{display:flex;justify-content:space-between;align-items:center}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:24px;line-height:29px;font-weight:700}
+.chat{flex:1;padding:24px;display:flex;gap:12px;align-items:flex-start;overflow:auto}
+.ai-ico{width:40px;height:40px;border-radius:50%;background:var(--grape-100);border:7px solid var(--grape-50);display:grid;place-items:center;color:var(--grape);flex:none}
+.bubble{background:var(--line);color:var(--ink);padding:10px 14px;border-radius:0 8px 8px 8px}
+.bubble p+p{margin-top:16px}
+.react{display:flex;gap:4px;margin-top:8px}
+.react button{height:24px;padding:0 16px;border:1px solid var(--grey);border-radius:16px;background:none;color:var(--light);display:grid;place-items:center}
+.studio-foot{border-top:1px solid var(--line);padding:8px 24px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.qa{display:flex;gap:4px;align-items:center;font-size:14px;line-height:20px;font-weight:var(--w-med);color:var(--light);padding:4px 12px;background:none;border:0}
+.ask{width:100%;display:flex;gap:8px;align-items:center;border:1px solid var(--grey);border-radius:8px;padding:10px 14px;box-shadow:var(--sh-xs)}
+.ask textarea{flex:1;border:0;outline:0;resize:none;height:48px;padding:0;background:none}
+.ask textarea::placeholder{color:var(--light)}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:var(--grape);color:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--sh-xs)}
+.fine{font-size:12px;line-height:20px;color:var(--light);text-align:center}
+.grip{position:absolute;left:455px;top:260px;width:24px;height:48px;border-radius:85px;background:var(--bg);border:1px solid var(--line);box-shadow:0 .86px 2.57px #10182833,0 .86px 1.7px #10182826;display:grid;place-items:center;color:var(--light);z-index:1}
+@media (max-width:1100px){.studio{width:340px}.grip{left:331px}}
+</style>
+<main>
+<div class="wrap">
+  <div class="util"><svg width="20" height="6" viewBox="0 0 20 6" fill="currentColor"><circle cx="3" cy="3" r="2.2"/><circle cx="10" cy="3" r="2.2"/><circle cx="17" cy="3" r="2.2"/></svg>
+    <button class="iconbtn" aria-label="Expand"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><path d="m14 10 7-7m0 0h-6m6 0v6M10 14l-7 7m0 0h6m-6 0v-6"/></svg></button></div>
+  <div class="cols">
+    <aside class="studio">
+      <div class="studio-head">
+        <div><h2>AI Studio</h2><svg width="24" height="24" viewBox="0 0 24 24" class="ico"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg></div>
+        <p>Refine lesson plan with AI.</p>
+      </div>
+      <div class="chat">
+        <div class="ai-ico"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><use href="#star"/></svg></div>
+        <div class="bubble">
+          <p>Here's a differentiated lesson plan for "Fun with Filters: An Image Manipulation Lesson" adapted for your three student groups. The plan includes simplified instructions for Group A, core activities for Group B, and extension tasks for Group C.</p>
+          <p>How would you like to adjust this?</p>
+          <div class="react">
+            <button aria-label="Helpful"><svg width="16" height="16" viewBox="0 0 24 24" class="ico"><use href="#thumb"/></svg></button>
+            <button aria-label="Not helpful"><svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="transform:scaleY(-1)"><use href="#thumb"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="studio-foot">
+        <button class="qa">Quick actions <svg width="20" height="20" viewBox="0 0 24 24" class="ico"><path d="m18 15-6-6-6 6"/></svg></button>
+        <div class="ask"><textarea placeholder="Ask AI to modify, add activities, or change the approach..." aria-label="Ask AI"></textarea><button class="send" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><use href="#send"/></svg></button></div>
+        <p class="fine">AI can make mistakes. Please review before use.</p>
+      </div>
+    </aside>
+    <div class="grip" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 22 18" class="ico" stroke-width="1.6"><path d="m8 5-4 4 4 4M14 5l4 4-4 4"/></svg></div>
+
+<style>
+.review{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-sm);background:var(--bg)}
+.review-head{background:#fff;border-radius:12px 12px 0 0;padding:16px 24px 8px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;box-shadow:var(--sh-sm);position:relative}
+.avatar{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;box-shadow:var(--sh-xs);flex:none}
+.avatar b{width:28px;height:28px;border-radius:50%;background:#1d1023;color:#fff;font-size:10px;line-height:28px;text-align:center}
+.draft{background:#fff;border-top:1px solid var(--line);padding:8px 24px;height:56px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;box-shadow:var(--sh-sm);position:relative}
+.draft small{font-size:12px;font-weight:var(--w-med);color:var(--light)}
+.chip{display:inline-flex;gap:4px;align-items:center;padding:4px 12px;border-radius:16px;font-size:14px;line-height:20px;font-weight:var(--w-med);white-space:nowrap}
+.chip.time{border:1px solid var(--grey);color:var(--light);background:#fff}
+.chip.year{background:var(--mango-50);color:var(--mango-700)}
+.chip.latest{background:#e5f9fb;color:#007385;font-size:12px;line-height:15px;margin-left:8px}
+.lesson{padding:24px;display:flex;flex-direction:column;gap:24px;box-shadow:inset 0 2px 10px #0000001a;border-radius:0 0 12px 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-xs);transition:box-shadow .3s}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--line);min-height:61px;user-select:none;-webkit-user-select:none}
+.card.overview .card-head{border-bottom:0;padding-bottom:0;min-height:0}
+.card h3{font-size:18px;line-height:26px;font-weight:700}
+.card-head>div{display:flex;gap:8px}
+.card-body{padding:16px}
+.card.overview .card-body{padding-top:8px}
+.live{outline:0;border-radius:4px;caret-color:var(--grape);cursor:text}
+.live::selection,.live *::selection{background:#b5d8fe}
+.live p+ul,.live ul+p{margin-top:10px}
+.live ul{margin:0;padding-left:24px}
+/* refine state (next flow step) */
+.shell{border:1px solid transparent;border-radius:12px;transition:border-color .35s,box-shadow .35s}
+.inner{padding:0;transition:padding .42s cubic-bezier(.3,.7,.2,1)}
+.fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.3,.7,.2,1),opacity .28s}
+.fold>div{overflow:hidden;min-height:0}
+.refining .shell{border-color:var(--line);box-shadow:var(--sh-xs)}
+.refining .inner{padding:16px}
+.refining .fold{grid-template-rows:1fr;opacity:1;transition-delay:0s,.12s}
+.refining.card{box-shadow:0 0 0 1px var(--line),var(--sh-xs)}
+.rtitle{display:flex;gap:8px;align-items:center;padding:6px 10px 18px;font-size:18px;font-weight:700;color:var(--dark)}
+.rtitle svg{color:var(--grape)}
+mark{background:var(--grape-100);color:inherit;animation:markIn .5s ease-out both;box-shadow:0 -2px 0 var(--grape-100),0 2px 0 var(--grape)}
+@keyframes markIn{from{background:#b5d8fe;box-shadow:0 -2px 0 #b5d8fe,0 2px 0 #b5d8fe}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prompt{margin-top:32px;border:1px solid var(--grape-300);border-radius:12px;padding:16px;box-shadow:var(--sh-xs);background:#fff}
+.prompt textarea{display:block;width:100%;border:0;outline:0;resize:none;padding:8px 0;height:40px;background:none}
+.prompt textarea::placeholder{color:var(--light)}
+.prompt hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.sugg button{border:1px solid var(--line);background:#fff;color:var(--grape);border-radius:16px;padding:2px 12px;font-size:12px;line-height:20px;font-weight:var(--w-med);display:inline-flex;gap:4px;align-items:center;transition:background .15s,border-color .15s}
+.sugg button:hover{background:var(--grape-50)}
+.sugg button.on{background:var(--grape-50);border-color:var(--grape-300)}
+.sugg button.more{background:var(--line);color:var(--dark)}
+.acts{border-top:1px solid var(--line);padding:16px;display:flex;justify-content:flex-end;gap:16px}
+.btn{height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--grey);background:#fff;font-weight:700;display:inline-flex;gap:8px;align-items:center;box-shadow:var(--sh-xs);white-space:nowrap;transition:background .2s,border-color .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--grape);border-color:var(--grape);color:#fff}
+.acts .btn{height:40px}
+.btn.primary:disabled{background:#cdabd1;border-color:#cdabd1;cursor:default}
+.menu{position:absolute;z-index:30;width:96px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 0;box-shadow:0 1px 1.5px #1018281a,0 4px 12px #1018281f;animation:menuIn .16s ease-out}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:0 12px;font-size:12px;line-height:24px;font-weight:var(--w-med);color:var(--dark)}
+.menu button:hover{background:var(--grape-50);color:var(--grape)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px)}}
+.foot{display:flex;justify-content:space-between;margin-top:24px}
+</style>
+    <section class="review">
+      <div class="review-head">
+        <div><h1>3. Review and refine</h1><p>Please review and refine the AI-adapted material carefully to meet the learning objectives.</p></div>
+        <div class="avatar"><b>AC</b></div>
+      </div>
+      <div class="draft">
+        <svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="color:#98a2b3"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Draft 1 · <small>Now</small></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" class="ico" style="color:#d0d5dd"><path d="m9 18 6-6-6-6"/></svg>
+        <span class="chip latest">Latest</span>
+      </div>
+      <div class="lesson" id="lesson">
+
+        <article class="card overview">
+          <div class="card-head"><h3>Lesson Overview</h3><div><span class="chip time">30min</span><span class="chip year"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.2V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.8"/></svg>Years 5–6</span></div></div>
+          <div class="card-body"><div class="live" contenteditable="true" spellcheck="false"><p>Progression through the I Do, We Do and You Do phases is based on students demonstrating readiness, rather than fixed time allocations. Educators should assess understanding throughout the lesson and adjust the pace accordingly. Students may require additional modelling or guided practice before progressing to independent activities.</p></div></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>1. Introduction</h3><span class="chip time">5min</span></div>
+          <div class="card-body"><div class="live" contenteditable="true" spellcheck="false"><p>Introduction to the lesson and an explainer on the implementation of GRR with guidance of student progress based on comprehension and ability to move through each phase based on teacher discretion.</p></div></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>2. I do (Teacher Modelling)</h3></div>
+          <div class="card-body"><div class="live" contenteditable="true" spellcheck="false"><p>The I do is concise, explicit modelling. Show the target decision or response and narrate the cues, choices, reasons and checks a proficient learner uses. Students remain active through brief, low-risk responses.</p></div></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>3. We do (Guided Practice)</h3></div>
+          <div class="card-body"><div class="live" contenteditable="true" spellcheck="false"><p>The We do bridges observation and independent application. Students complete representative decisions while the educator prompts, checks and gives immediate feedback. Begin close to the model, then vary one feature and fade support.</p></div></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>4. You do (Independent Practice)</h3></div>
+          <div class="card-body"><div class="live" contenteditable="true" spellcheck="false"><p>The You do begins after students show readiness. Independent means the student performs the target thinking without immediate teacher direction. It may be individual or structured group work, provided each student is accountable for applying the learning.</p></div></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>5. Wrap up / Reflection</h3><span class="chip time">5min</span></div>
+          <div class="card-body"><div class="live" contenteditable="true" spellcheck="false"><p>Assess learning by watching learners during discussion, investigation, and roleplay.</p><ul><li>Can the learner name at least one value that supports positive online behaviour?</li><li>Can the learner explain one action they can take to help keep online spaces safe and respectful?</li><li>Can the learner connect at least one online rule or behaviour to privacy, fairness, or children's rights?</li><li>Can the learner suggest a calm response when someone is not being a good sport online?</li></ul><p>Use the lesson success criteria to note whether learners can identify positive actions and explain how these support a safe online environment.</p></div></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>6. Assessment Suggestions</h3><span class="chip time">5min</span></div>
+          <div class="card-body"><div class="live" contenteditable="true" spellcheck="false"><p>Assess learning by watching learners during discussion, investigation, and roleplay.</p><ul><li>Can the learner name at least one value that supports positive online behaviour?</li><li>Can the learner explain one action they can take to help keep online spaces safe and respectful?</li><li>Can the learner connect at least one online rule or behaviour to privacy, fairness, or children's rights?</li><li>Can the learner suggest a calm response when someone is not being a good sport online?</li></ul><p>Use the lesson success criteria to note whether learners can identify positive actions and explain how these support a safe online environment.</p></div></div>
+        </article>
+
+      </div>
+    </section>
+  </div>
+  <div class="foot">
+    <button class="btn"><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><path d="m15 18-6-6 6-6"/></svg>Change learning criteria</button>
+    <button class="btn primary">Continue to export lesson<svg width="20" height="20" viewBox="0 0 24 24" class="ico"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</div>
+</main>
+
+<style>
+/* Refine with AI FAB */
+@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
+#fab{--a:0deg;position:absolute;z-index:20;left:0;top:0;border:1px solid var(--grape);padding:2px;border-radius:10px;background:conic-gradient(from calc(var(--a) + 215deg),var(--grape),#b0479f 18%,var(--mango) 50%,#f08a5d 68%,var(--grape));box-shadow:0 1px 3px #1018281a,0 6px 16px rgba(134,43,144,.16);opacity:0;transform:translateY(var(--dy,8px)) scale(.9);transform-origin:0 100%;pointer-events:none;user-select:none;-webkit-user-select:none}
+#fab::before{content:"";position:absolute;inset:-3px;border-radius:12px;background:inherit;filter:blur(9px);opacity:0;z-index:-1}
+#fab span{display:flex;gap:8px;align-items:center;background:#fff;border-radius:7px;padding:6.5px 12.5px 6.5px 10.5px;font-weight:700;color:var(--dark);white-space:nowrap;line-height:20px;transition:background .15s}
+#fab svg{color:var(--grape)}
+#fab.in{opacity:1;transform:none;pointer-events:auto;transition:opacity .22s ease-out,transform .42s cubic-bezier(.2,1.25,.35,1);animation:sweep 1.5s cubic-bezier(.35,0,.15,1) both}
+#fab.in::before{animation:glow 1.7s ease-out both}
+#fab.in svg{animation:twinkle .9s .1s cubic-bezier(.3,1.4,.4,1) both}
+#fab.out{opacity:0;transform:translateY(2px) scale(.96);transition:opacity .15s,transform .15s}
+#fab.go{opacity:0;transform:scale(1.04);transition:opacity .2s,transform .2s}
+#fab:hover span{background:#fdf9fd}
+#fab:active span{background:var(--grape-50)}
+#fab:focus-visible{outline:2px solid var(--grape);outline-offset:3px}
+@keyframes sweep{from{--a:0deg}to{--a:360deg}}
+@keyframes glow{0%{opacity:0}25%{opacity:.6}100%{opacity:.16}}
+@keyframes twinkle{from{transform:scale(.4) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+</style>
+<div id="sr" class="sr" aria-live="polite"></div>
+<button id="fab" type="button" tabindex="-1"><span><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><use href="#star"/></svg>Refine with AI</span></button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="star" d="M4.5 22v-5m0-10V2M2 4.5h5m-5 15h5M13 3l-1.734 4.509c-.282.733-.423 1.1-.643 1.408a3 3 0 0 1-.706.707c-.308.219-.675.36-1.408.642L4 12l4.509 1.734c.733.282 1.1.423 1.408.643.273.194.512.433.707.706.219.308.36.675.642 1.408L13 21l1.734-4.509c.282-.733.423-1.1.643-1.408.194-.273.433-.512.706-.707.308-.219.675-.36 1.408-.642L22 12l-4.509-1.734c-.733-.282-1.1-.423-1.408-.642a3 3 0 0 1-.706-.707c-.22-.308-.36-.675-.643-1.408L13 3Z"/>
+<path id="thumb" d="M7 22V11M2 13v7a2 2 0 0 0 2 2h13.426a3 3 0 0 0 2.965-2.544l1.077-7A3 3 0 0 0 18.503 9H15a1 1 0 0 1-1-1V4.466A2.466 2.466 0 0 0 11.534 2a.822.822 0 0 0-.75.488l-3.52 7.918A1 1 0 0 1 6.35 11H4a2 2 0 0 0-2 2Z"/>
+<path id="send" d="M10.5 13.5 21 3M10.627 13.828l2.628 6.758c.232.596.347.893.514.98a.5.5 0 0 0 .466 0c.167-.086.283-.384.515-.979l6.59-16.888c.21-.537.315-.806.258-.977a.5.5 0 0 0-.316-.316c-.172-.057-.44.048-.978.257L4.416 9.254c-.595.232-.893.348-.98.515a.5.5 0 0 0 0 .466c.087.167.385.282.98.514l6.758 2.628c.12.047.18.07.232.107a.5.5 0 0 1 .116.116c.036.051.06.111.107.232Z"/>
+</defs></svg>
+
+<script>
+(function(){
+  try{ if(document.fonts.check('16px "Museo Sans Rounded"')||document.fonts.check('16px "museo-sans-rounded"')) document.documentElement.classList.add('museo'); }catch(e){}
+
+  var fab=document.getElementById('fab'), pending=null, active=null, menu=null, hideTimer=0;
+  var star='<svg width="20" height="20" viewBox="0 0 24 24" class="ico"><use href="#star"/></svg>';
+
+  /* Build the hidden "Refine selection" UI into every card */
+  document.querySelectorAll('.card').forEach(function(card,i){
+    var live=card.querySelector('.live'), shell=document.createElement('div');
+    shell.className='shell';
+    shell.innerHTML='<div class="inner"><div class="fold" inert><div><div class="rtitle" role="heading" aria-level="4">'+star+'Refine selection</div><p class="sr quote" id="quote'+i+'"></p></div></div><i class="slot"></i>'+
+      '<div class="fold" inert><div><div class="prompt"><textarea rows="1" placeholder="Describe how you would like to refine this selection..." aria-label="Describe how you would like to refine this selection" aria-describedby="quote'+i+'"></textarea><hr>'+
+      '<div class="sugg"><button type="button">Shorten</button><button type="button">Rephrase</button><button type="button" class="more">More <svg width="16" height="16" viewBox="0 0 24 24" class="ico"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div></div></div>'+
+      '<div class="fold" inert><div><div class="acts"><button type="button" class="btn cancel">Cancel</button><button type="button" class="btn primary go" disabled><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><use href="#send"/></svg>Refine</button></div></div></div>';
+    live.before(shell);
+    shell.querySelector('.slot').replaceWith(live);
+  });
+
+  /* ---------- selection → FAB ---------- */
+  function liveOf(n){ var el=n&&(n.nodeType===1?n:n.parentElement); return el&&el.closest('.live'); }
+  function target(){
+    var sel=window.getSelection();
+    if(!sel.rangeCount||sel.isCollapsed) return null;
+    var r=sel.getRangeAt(0).cloneRange(), block=liveOf(r.startContainer);
+    if(block){ if(!block.contains(r.endContainer)) r.setEnd(block,block.childNodes.length); }
+    else{ block=liveOf(r.endContainer); if(!block) return null; r.setStart(block,0); }
+    if(block.closest('.refining')||!r.toString().trim()) return null;
+    return {range:r,block:block};
+  }
+  function place(t){
+    /* Dragged left-to-right: sit below the last line of the selection, right edges aligned at the release point
+       (left edges if that line's highlight is narrower than the button). Right-to-left: above the first line, left edges aligned. */
+    var rs=[].filter.call(t.range.getClientRects(),function(r){return r.width>0.5;}); if(!rs.length) return false;
+    var sel=window.getSelection(), d=document.createRange(), back=false;
+    try{ d.setStart(sel.anchorNode,sel.anchorOffset); d.setEnd(sel.focusNode,sel.focusOffset); back=d.collapsed; }catch(e){}
+    var tops=rs.map(function(r){return r.top;}), edge=back?Math.min.apply(null,tops):Math.max.apply(null,tops);
+    var line=rs.filter(function(r){return Math.abs(r.top-edge)<4;});
+    var l=Math.min.apply(null,line.map(function(r){return r.left;})), r=Math.max.apply(null,line.map(function(r){return r.right;}));
+    var top=Math.min.apply(null,tops), bottom=Math.max.apply(null,rs.map(function(r){return r.bottom;}));
+    var w=fab.offsetWidth,h=fab.offsetHeight,vh=document.documentElement.clientHeight;
+    var x=(back||r-l<w)?l:r-w, left=x===l;
+    x=Math.max(12,Math.min(x,document.documentElement.clientWidth-w-12));
+    var below=!back;
+    if(below&&bottom+8+h>vh-12) below=false; else if(!below&&top-h-8<12) below=true;
+    var y=below?bottom+8:top-h-8;
+    var op=fab.offsetParent||document.body, pr=op.getBoundingClientRect();
+    fab.style.left=(x-pr.left-op.clientLeft)+'px'; fab.style.top=(y-pr.top-op.clientTop)+'px';
+    fab.style.transformOrigin=(left?'0':'100%')+(below?' 0':' 100%');
+    fab.style.setProperty('--dy',below?'-8px':'8px');
+    return true;
+  }
+  function say(msg){ var sr=document.getElementById('sr'); sr.textContent=''; setTimeout(function(){ sr.textContent=msg; },60); }
+  function showFab(t,replay){
+    clearTimeout(hideTimer);
+    /* keep the button directly after the text it belongs to, so one Tab reaches it */
+    if(fab.previousElementSibling!==t.block) t.block.after(fab);
+    if(!place(t)) return;
+    pending=t;
+    var was=fab.classList.contains('in');
+    if(replay||!was){
+      fab.classList.remove('in','out','go'); void fab.offsetWidth; fab.classList.add('in');
+    }
+    if(!was) say('Refine with AI is available for the selected text. Press Tab to reach it.');
+    fab.tabIndex=0;
+  }
+  function hideFab(cls){
+    if(!fab.classList.contains('in')) return;
+    fab.classList.remove('in'); fab.classList.add(cls||'out'); fab.tabIndex=-1;
+  }
+  function fromRange(replay){ var t=target(); if(t) showFab(t,replay); else hideFab(); }
+  document.addEventListener('mousedown',function(e){
+    if(e.target.closest('#fab')) return;
+    hideFab();
+    if(menu&&!e.target.closest('.menu,.more')) closeMenu();
+  });
+  document.addEventListener('mouseup',function(e){
+    if(e.target.closest('#fab,button,textarea,.menu')) return;
+    setTimeout(function(){ fromRange(true); },10);
+  });
+  document.addEventListener('keyup',function(e){
+    if(e.key==='Escape'){ hideFab(); return; }
+    if(e.shiftKey||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='a')) fromRange(false);
+  });
+  document.addEventListener('touchend',function(e){ if(!e.target.closest('#fab')) setTimeout(function(){fromRange(true);},350); });
+  document.addEventListener('selectionchange',function(){ if(fab.classList.contains('in')&&document.activeElement!==fab&&!target()) hideFab(); });
+  fab.addEventListener('blur',function(){ setTimeout(function(){ if(!target()) hideFab(); },0); });
+  fab.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  fab.addEventListener('click',function(){ var t=target()||pending; if(t) openRefine(t); });
+  function textLen(block,node,off){ var r=document.createRange(); r.setStart(block,0); r.setEnd(node,off); return r.toString().length; }
+
+  /* ---------- FAB → Refine selection panel ---------- */
+  function wrap(range,root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), parts=[], n;
+    while((n=w.nextNode())){
+      if(!range.intersectsNode(n)||!n.nodeValue.trim()) continue;
+      var s=n===range.startContainer?range.startOffset:0, e=n===range.endContainer?range.endOffset:n.nodeValue.length;
+      if(e>s) parts.push([n,s,e]);
+    }
+    return parts.map(function(p){
+      var mid=p[0].splitText(p[1]); mid.splitText(p[2]-p[1]);
+      var m=document.createElement('mark'); mid.before(m); m.appendChild(mid); return m;
+    });
+  }
+  function openRefine(t){
+    closeRefine();
+    var card=t.block.closest('.card');
+    var so=textLen(t.block,t.range.startContainer,t.range.startOffset), eo=textLen(t.block,t.range.endContainer,t.range.endOffset);
+    card.querySelector('.quote').textContent='Selected text: \u201C'+t.range.toString().replace(/\s+/g,' ').trim()+'\u201D';
+    var marks=wrap(t.range,t.block);
+    window.getSelection().removeAllRanges();
+    hideFab('go');
+    t.block.contentEditable='false';
+    card.classList.add('refining');
+    card.querySelectorAll('.fold').forEach(function(f){ f.inert=false; });
+    active={card:card,block:t.block,marks:marks,so:so,eo:eo};
+    setTimeout(function(){
+      if(!active||active.card!==card) return;
+      card.querySelector('.prompt textarea').focus({preventScroll:true});
+      card.scrollIntoView({block:'nearest',behavior:'smooth'});
+    },440);
+  }
+  function closeRefine(restore){
+    if(!active) return;
+    var a=active; active=null; closeMenu();
+    a.card.classList.remove('refining');
+    a.card.querySelectorAll('.fold').forEach(function(f){ f.inert=true; });
+    a.marks.forEach(function(m){ m.replaceWith.apply(m,Array.prototype.slice.call(m.childNodes)); });
+    a.block.normalize(); a.block.contentEditable='true';
+    var ta=a.card.querySelector('.prompt textarea'); ta.value=''; ta.style.height='';
+    a.card.querySelectorAll('.sugg .on').forEach(function(b){ b.classList.remove('on'); });
+    a.card.querySelector('.more').firstChild.nodeValue='More ';
+    a.card.querySelector('.acts .go').disabled=true;
+    if(restore){ /* put focus and the selection back where they were */
+      var r=document.createRange(), w=document.createTreeWalker(a.block,NodeFilter.SHOW_TEXT), n, pos=0, started=false;
+      while((n=w.nextNode())){
+        var L=n.nodeValue.length;
+        if(!started&&a.so<pos+L){ r.setStart(n,a.so-pos); started=true; }
+        if(started&&a.eo<=pos+L){ r.setEnd(n,a.eo-pos); break; }
+        pos+=L;
+      }
+      a.block.focus({preventScroll:true});
+      var sel=window.getSelection(); sel.removeAllRanges(); if(started) sel.addRange(r);
+      setTimeout(function(){ if(!active) fromRange(true); },470);
+    }
+  }
+  function sync(card){
+    card.querySelector('.acts .go').disabled=!(card.querySelector('.prompt textarea').value.trim()||card.querySelector('.sugg .on'));
+  }
+  function closeMenu(){ if(menu){ menu.remove(); menu=null; } }
+  function pick(card,btn,label){
+    var was=btn.classList.contains('on')&&!label;
+    card.querySelectorAll('.sugg .on').forEach(function(b){ b.classList.remove('on'); });
+    card.querySelector('.more').firstChild.nodeValue='More ';
+    if(!was){ btn.classList.add('on'); if(label) btn.firstChild.nodeValue=label+' '; }
+    sync(card);
+  }
+  var lesson=document.getElementById('lesson');
+  lesson.addEventListener('input',function(e){
+    if(!e.target.matches('.prompt textarea')) return;
+    e.target.style.height='auto'; e.target.style.height=Math.max(40,e.target.scrollHeight)+'px';
+    sync(e.target.closest('.card'));
+  });
+  lesson.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var card=b.closest('.card');
+    if(b.classList.contains('cancel')) return closeRefine(true);
+    if(b.classList.contains('more')){
+      if(menu) return closeMenu();
+      var r=b.getBoundingClientRect();
+      menu=document.createElement('div'); menu.className='menu';
+      menu.style.left=(r.left+window.scrollX-12)+'px'; menu.style.top=(r.bottom+window.scrollY+6)+'px';
+      ['Bulletise','Chunk','Clarify','Elaborate','Simplify','Tabulate'].forEach(function(l){
+        var i=document.createElement('button'); i.type='button'; i.textContent=l;
+        i.onclick=function(){ pick(card,b,l); closeMenu(); }; menu.appendChild(i);
+      });
+      document.body.appendChild(menu); return;
+    }
+    if(b.parentElement.classList.contains('sugg')) pick(card,b);
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(menu) closeMenu(); else if(active&&!fab.classList.contains('in')) closeRefine(true); } });
+})();
+</script>
+</body>
+</html>
