@@ -253,6 +253,11 @@ mark{background:var(--grape-100);color:inherit;animation:markIn .5s ease-out bot
 <div id="sr" class="sr" aria-live="polite"></div>
 <button id="fab" type="button" tabindex="-1"><span><svg width="20" height="20" viewBox="0 0 24 24" class="ico"><use href="#star"/></svg>Refine with AI</span></button>
 
+<style>
+/* Prototype watermark: sits over everything, never intercepts clicks or text selection */
+.watermark{position:fixed;inset:0;z-index:100;pointer-events:none;user-select:none;-webkit-user-select:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='240'%3E%3Ctext x='190' y='128' text-anchor='middle' transform='rotate%28-24 190 120%29' font-family='Arial%2CHelvetica%2Csans-serif' font-size='30' font-weight='700' letter-spacing='6' fill='%23862b90' fill-opacity='.09'%3EPROTOTYPE%3C/text%3E%3C/svg%3E") 0 0/380px 240px}
+</style>
+<div class="watermark" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="star" d="M4.5 22v-5m0-10V2M2 4.5h5m-5 15h5M13 3l-1.734 4.509c-.282.733-.423 1.1-.643 1.408a3 3 0 0 1-.706.707c-.308.219-.675.36-1.408.642L4 12l4.509 1.734c.733.282 1.1.423 1.408.643.273.194.512.433.707.706.219.308.36.675.642 1.408L13 21l1.734-4.509c.282-.733.423-1.1.643-1.408.194-.273.433-.512.706-.707.308-.219.675-.36 1.408-.642L22 12l-4.509-1.734c-.733-.282-1.1-.423-1.408-.642a3 3 0 0 1-.706-.707c-.22-.308-.36-.675-.643-1.408L13 3Z"/>
 <path id="thumb" d="M7 22V11M2 13v7a2 2 0 0 0 2 2h13.426a3 3 0 0 0 2.965-2.544l1.077-7A3 3 0 0 0 18.503 9H15a1 1 0 0 1-1-1V4.466A2.466 2.466 0 0 0 11.534 2a.822.822 0 0 0-.75.488l-3.52 7.918A1 1 0 0 1 6.35 11H4a2 2 0 0 0-2 2Z"/>
